@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
+  <style>
+    .box { fill: #f7f7f7; stroke: #222; stroke-width: 2; }
+    .title { font: 16px sans-serif; fill: #111; }
+    .label { font: 14px sans-serif; fill: #111; }
+    .arrow { stroke: #222; stroke-width: 2; marker-end: url(#arrowhead); }
+    .accent { fill: #e3f2fd; stroke: #1e88e5; stroke-width: 2; }
+  </style>
+
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#222" />
+    </marker>
+  </defs>
+
+  <rect class="box" x="40" y="60" width="160" height="70" rx="8" />
+  <text class="title" x="55" y="95">Camera / Stream</text>
+
+  <rect class="box" x="240" y="60" width="170" height="70" rx="8" />
+  <text class="title" x="260" y="95">RTMDet</text>
+  <text class="label" x="260" y="115">Person Detector</text>
+
+  <rect class="box" x="450" y="60" width="210" height="70" rx="8" />
+  <text class="title" x="470" y="95">MMPose WholeBody</text>
+  <text class="label" x="470" y="115">133 Keypoints</text>
+
+  <rect class="box" x="700" y="60" width="190" height="70" rx="8" />
+  <text class="title" x="720" y="95">Gesture / Intent</text>
+
+  <rect class="box" x="930" y="60" width="210" height="70" rx="8" />
+  <text class="title" x="950" y="95">ROS 2 Topics</text>
+  <text class="label" x="950" y="115">Cmd + Telemetry</text>
+
+  <rect class="accent" x="930" y="200" width="210" height="70" rx="8" />
+  <text class="title" x="950" y="235">Robot / Sim</text>
+
+  <rect class="box" x="450" y="200" width="230" height="70" rx="8" />
+  <text class="title" x="470" y="235">Flask API Server</text>
+  <text class="label" x="470" y="255">ROS 2 Bridge</text>
+
+  <rect class="box" x="200" y="200" width="200" height="70" rx="8" />
+  <text class="title" x="220" y="235">Frontend / Client</text>
+
+  <line class="arrow" x1="200" y1="95" x2="240" y2="95" />
+  <line class="arrow" x1="410" y1="95" x2="450" y2="95" />
+  <line class="arrow" x1="660" y1="95" x2="700" y2="95" />
+  <line class="arrow" x1="890" y1="95" x2="930" y2="95" />
+
+  <line class="arrow" x1="1035" y1="130" x2="1035" y2="200" />
+  <line class="arrow" x1="700" y1="235" x2="930" y2="235" />
+  <line class="arrow" x1="400" y1="235" x2="450" y2="235" />
+  <line class="arrow" x1="430" y1="235" x2="400" y2="235" />
+  <line class="arrow" x1="325" y1="200" x2="325" y2="130" />
+  <line class="arrow" x1="325" y1="130" x2="555" y2="130" />
+  <line class="arrow" x1="555" y1="130" x2="555" y2="200" />
+</svg>

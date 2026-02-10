@@ -1,0 +1,13 @@
+.venv/
+.venv-gpu/
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+/tmp/
+
+# model caches
+.cache/
+
+# OS
+Thumbs.db

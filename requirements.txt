@@ -1,0 +1,7 @@
+flask
+flask-cors
+prometheus-client
+requests
+pyproj
+numpy
+opencv-python
