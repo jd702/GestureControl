@@ -94,6 +94,12 @@ Keyboard controls:
 - Right hand across body: move left
 - Left hand across body: move right
 - Both hands down: sit
+- Finger count (right hand preferred, fallback to left):
+  - 5 fingers: stop
+  - 4 fingers: turn right
+  - 3 fingers: turn left
+  - 2 fingers: move forward
+  - 1 finger: move backward
 
 If a gesture doesn’t fit your motion style, update the logic in `scripts/gesture_control.py`.
 

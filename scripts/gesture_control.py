@@ -55,6 +55,25 @@ COCO_WHOLEBODY_KPT = {
     "right_ankle": 16,
 }
 
+WHOLEBODY_HAND_BASE = {
+    "left": 91,
+    "right": 112,
+}
+
+HAND_LANDMARKS = {
+    "wrist": 0,
+    "thumb_mcp": 1,
+    "thumb_tip": 4,
+    "index_mcp": 5,
+    "index_tip": 8,
+    "middle_mcp": 9,
+    "middle_tip": 12,
+    "ring_mcp": 13,
+    "ring_tip": 16,
+    "pinky_mcp": 17,
+    "pinky_tip": 20,
+}
+
 
 from camera_topics import CAMERA_TOPICS
 
@@ -79,6 +98,46 @@ class GestureDetector:
 
     def _pair(self, kpts: np.ndarray, scores: np.ndarray, left: str, right: str) -> Tuple[Optional[np.ndarray], Optional[np.ndarray]]:
         return self._kpt(kpts, scores, left), self._kpt(kpts, scores, right)
+
+    def _hand_point(self, kpts: np.ndarray, scores: np.ndarray, hand: str, name: str) -> Optional[np.ndarray]:
+        base = WHOLEBODY_HAND_BASE.get(hand)
+        if base is None:
+            return None
+        idx = base + HAND_LANDMARKS[name]
+        if idx >= len(scores) or scores[idx] < self.min_kpt_score:
+            return None
+        return kpts[idx]
+
+    def _finger_extended(self, wrist: np.ndarray, mcp: np.ndarray, tip: np.ndarray) -> bool:
+        # finger is extended if tip is notably farther from wrist than MCP
+        d_tip = np.linalg.norm(tip - wrist)
+        d_mcp = np.linalg.norm(mcp - wrist)
+        return d_tip > (d_mcp * 1.25)
+
+    def _finger_count(self, kpts: np.ndarray, scores: np.ndarray, hand: str) -> Optional[int]:
+        wrist = self._hand_point(kpts, scores, hand, "wrist")
+        if wrist is None:
+            return None
+
+        fingers = [
+            ("thumb_mcp", "thumb_tip"),
+            ("index_mcp", "index_tip"),
+            ("middle_mcp", "middle_tip"),
+            ("ring_mcp", "ring_tip"),
+            ("pinky_mcp", "pinky_tip"),
+        ]
+
+        count = 0
+        for mcp_name, tip_name in fingers:
+            mcp = self._hand_point(kpts, scores, hand, mcp_name)
+            tip = self._hand_point(kpts, scores, hand, tip_name)
+            if mcp is None or tip is None:
+                continue
+            if self._finger_extended(wrist, mcp, tip):
+                count += 1
+        if count == 0:
+            return 0
+        return count
 
     def detect(self, kpts: np.ndarray, scores: np.ndarray) -> Optional[GestureResult]:
         # Required joints
@@ -118,7 +177,7 @@ class GestureDetector:
         both_up = l_wr_up and r_wr_up
         both_down = l_wr_down and r_wr_down
 
-        # Gesture priority
+        # Gesture priority (arms first)
         if both_up and nose is not None:
             wrists_dist = abs(l_wr[0] - r_wr[0])
             head_band = 0.8 * shoulder_width
@@ -146,6 +205,23 @@ class GestureDetector:
 
         if both_down and l_hp is not None and r_hp is not None:
             return GestureResult("sit", 0.6)
+
+        # Finger-based fallback (right hand preferred)
+        right_count = self._finger_count(kpts, scores, "right")
+        left_count = self._finger_count(kpts, scores, "left")
+        count = right_count if right_count is not None else left_count
+
+        if count is not None:
+            if count >= 5:
+                return GestureResult("stop", 0.7)
+            if count == 4:
+                return GestureResult("turn_right", 0.6)
+            if count == 3:
+                return GestureResult("turn_left", 0.6)
+            if count == 2:
+                return GestureResult("move_forward", 0.6)
+            if count == 1:
+                return GestureResult("move_backward", 0.6)
 
         return None
 

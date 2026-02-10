@@ -146,6 +146,12 @@ Keyboard controls:
 - Right hand across body: move left
 - Left hand across body: move right
 - Both hands down: sit
+- Finger count (right hand preferred, fallback to left):
+  - 5 fingers: stop
+  - 4 fingers: turn right
+  - 3 fingers: turn left
+  - 2 fingers: move forward
+  - 1 finger: move backward
 
 ### Local Gesture API (for Command Center UI)
 
