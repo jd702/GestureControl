@@ -5,22 +5,22 @@ This guide covers running gesture control on the **new GPU laptop**, while Visio
 ## 0) Switching to a New Laptop (Quick Checklist)
 
 1. Copy or clone this repo to the new laptop.
-2. Confirm the Vision-60 IP address and update URLs if it changed.
+2. Confirm the Vision-60 host address and set it in the local environment.
 3. Install GPU drivers + CUDA (per your distro).
 4. Create the Python venv and install dependencies (steps below).
 5. Start the local Gesture API (`scripts/gesture_api.py`).
 6. Point Command Center UI at the new laptop API if needed.
 
 If Vision-60 IP changes, update:
-- `--flask-url` (default: `http://192.168.168.105:5002`)
-- `--ros-camera-base` (default: `http://192.168.168.105:8080`)
+- `GESTURE_FLASK_URL` (robot Flask + ROS2 API)
+- `GESTURE_ROS_CAMERA` (robot camera web service)
 
 ## 1) Requirements
 
 - Ubuntu 22.04 (recommended)
 - ROS 2 Humble (for any local ROS tools; not required to run the gesture script)
 - CUDA-enabled GPU + driver (for MMPose inference)
-- Network access to Vision-60 at `192.168.168.105`
+- Network access to the Vision-60 host
 
 ## 2) Python Environment
 
@@ -52,8 +52,8 @@ Default camera is `front_left` (`/argus/ar0234_front_left/image_raw`).
 
 ```bash
 python scripts/gesture_control.py \
-  --flask-url http://192.168.168.105:5002 \
-  --ros-camera-base http://192.168.168.105:8080 \
+  --flask-url http://ROBOT_HOST:5002 \
+  --ros-camera-base http://ROBOT_HOST:8080 \
   --camera-mode ros \
   --camera front_left \
   --show
@@ -111,8 +111,8 @@ Ensure `move13.py` is running on Vision-60 and listening on port `5002`.
 ## 7) Camera Source Options
 
 - **ROS web server** (default):
-  - `http://192.168.168.105:8080/stream?topic=/argus/...`
+  - `http://ROBOT_HOST:8080/stream?topic=/argus/...`
 - **Flask proxy** (optional):
-  - `http://192.168.168.105:5002/proxy_camera_feed/<camera_key>`
+  - `http://ROBOT_HOST:5002/proxy_camera_feed/<camera_key>`
 
 Switch the source with `--camera-mode ros` or `--camera-mode proxy`.

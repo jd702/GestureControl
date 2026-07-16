@@ -8,6 +8,16 @@ __pycache__/
 
 # model caches
 .cache/
+.env
+.env.*
+!.env.example
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.zip
+*.tar
+*.tar.gz
 
 # OS
 Thumbs.db

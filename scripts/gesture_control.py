@@ -333,8 +333,8 @@ def _run_inference(detector, pose_model, frame: np.ndarray):
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Gesture control for Vision-60 via Flask API")
-    parser.add_argument("--flask-url", default="http://192.168.168.105:5002", help="Flask ROS2 API base URL")
-    parser.add_argument("--ros-camera-base", default="http://192.168.168.105:8080", help="ROS Web Server base URL")
+    parser.add_argument("--flask-url", default=os.getenv("GESTURE_FLASK_URL", "http://127.0.0.1:5002"), help="Flask ROS2 API base URL")
+    parser.add_argument("--ros-camera-base", default=os.getenv("GESTURE_ROS_CAMERA", "http://127.0.0.1:8080"), help="ROS Web Server base URL")
     parser.add_argument("--camera-mode", choices=["ros", "proxy"], default="ros", help="Read camera from ROS web server or Flask proxy")
     parser.add_argument("--camera", default="front_left", help="Default camera key")
     parser.add_argument("--device", default="cuda:0", help="Model device (cuda:0 or cpu)")

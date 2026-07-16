@@ -23,8 +23,8 @@ CONTROL_FILE = os.getenv("GESTURE_CONTROL_FILE", "/tmp/gesture_control_cmd.json"
 STATUS_FILE = os.getenv("GESTURE_STATUS_FILE", "/tmp/gesture_control_status.json")
 LOG_FILE = os.getenv("GESTURE_LOG_FILE", "/tmp/gesture_control.log")
 
-DEFAULT_FLASK_URL = os.getenv("GESTURE_FLASK_URL", "http://192.168.168.105:5002")
-DEFAULT_ROS_CAMERA = os.getenv("GESTURE_ROS_CAMERA", "http://192.168.168.105:8080")
+DEFAULT_FLASK_URL = os.getenv("GESTURE_FLASK_URL", "http://127.0.0.1:5002")
+DEFAULT_ROS_CAMERA = os.getenv("GESTURE_ROS_CAMERA", "http://127.0.0.1:8080")
 DEFAULT_CAMERA = os.getenv("GESTURE_CAMERA", "front_left")
 DEFAULT_CAMERA_MODE = os.getenv("GESTURE_CAMERA_MODE", "ros")
 DEFAULT_DEVICE = os.getenv("GESTURE_DEVICE", "cuda:0")

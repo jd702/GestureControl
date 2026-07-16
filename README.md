@@ -14,7 +14,8 @@ Whole-body pose (133 keypoints) with a strong RTMDet detector, plus a ROS 2 Humb
 
 - Diagram image: `docs/architecture.svg`
 - Architecture notes: `docs/architecture.md`
-- HSLA summary: `docs/hsla.md`
+- HSLA summary: `docs/HSLA.md`
+- Security guidance: `docs/SECURITY.md`
 - ROS 2 topics: `docs/ros2_topics.md`
 - GPU laptop runbook: `docs/laptop_setup.md`
 
@@ -109,8 +110,8 @@ Default camera: `front_left` (`/argus/ar0234_front_left/image_raw`)
 
 ```bash
 python scripts/gesture_control.py \
-  --flask-url http://192.168.168.105:5002 \
-  --ros-camera-base http://192.168.168.105:8080 \
+  --flask-url http://ROBOT_HOST:5002 \
+  --ros-camera-base http://ROBOT_HOST:8080 \
   --camera-mode ros \
   --camera front_left \
   --show
@@ -168,6 +169,16 @@ If the Vision-60 IP changes, update the URLs passed to the gesture script or set
 
 - `GESTURE_FLASK_URL`
 - `GESTURE_ROS_CAMERA`
+
+Use the real address only in your local environment. Do not commit deployment-specific network information.
+
+## Safety and security
+
+- Start with `--dry-run` and validate every gesture mapping before enabling robot motion.
+- Keep the robot and gesture APIs on a trusted network with server-side access controls.
+- Confirm an independent E-stop before testing.
+- Never commit credentials, private addresses, model caches, recordings, or virtual environments.
+- See `docs/SECURITY.md` for the public-repository checklist.
 
 ## Notes
 
